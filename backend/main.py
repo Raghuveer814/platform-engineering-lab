@@ -1,6 +1,6 @@
 from fastapi import FastAPI
-from database import Base, engine, sessionmaker, SessionLocal
-from models import Product
+from .database import Base, engine, sessionmaker, SessionLocal
+from .models import Product
 
 Base.metadata.create_all(bind=engine)
 
