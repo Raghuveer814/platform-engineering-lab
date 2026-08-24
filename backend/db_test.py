@@ -1,14 +1,29 @@
 import sqlite3
-db = sqlite3.connect("shopsphere.db")
 
-#db.execute("ALTER TABLE products ADD COLUMN description TEXT")
 
-db.execute("INSERT INTO users (id, username, email) VALUES (?, ?, ?)", (1, "Rahu", "raghul@example.com"))
-db.commit()
+def test_products():
+    db = sqlite3.connect(":memory:")
 
-#products = db.execute("SELECT * FROM products").fetchall()
+    db.execute("""
+        CREATE TABLE products (
+            id INTEGER PRIMARY KEY,
+            name TEXT,
+            price INTEGER
+        )
+    """)
 
-users = db.execute("SELECT * FROM users").fetchall()
-print(users)
+    db.execute(
+        "INSERT INTO products (id, name, price) VALUES (?, ?, ?)",
+        (1, "Laptop", 1000)
+    )
 
-db.close()
+    db.commit()
+
+    products = db.execute(
+        "SELECT * FROM products"
+    ).fetchall()
+
+    assert len(products) == 1
+    assert products[0][1] == "Laptop"
+
+    db.close()
